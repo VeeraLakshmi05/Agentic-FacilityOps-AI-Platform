@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent Modules | FacilityOps AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/auth-guard.js"></script>
+</head>
+<body class="dashboard-body">
+
+<!-- Auth Loading -->
+<div id="auth-loading" style="
+  position:fixed;inset:0;background:#0f172a;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;transition:opacity 0.3s;">
+  <div style="font-size:32px;margin-bottom:14px;">🏢</div>
+  <div style="font-size:15px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">FacilityOps AI</div>
+  <div style="font-size:12px;color:#475569;">Loading…</div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- ── Detail Side Panel ───────────────────────────────────── -->
+<div class="detail-overlay" id="detail-overlay">
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-header">
+      <div class="detail-header-icon" id="detail-icon"></div>
+      <div class="detail-header-info">
+        <h2 id="detail-title">Agent Details</h2>
+        <p id="detail-subtitle">Performance overview</p>
+      </div>
+      <button class="detail-close" id="detail-close">✕</button>
+    </div>
+    <div class="detail-body" id="detail-body">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ── Top Bar ─────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">🏢</div>
+    <div class="topbar-name">Agentic Facility Ops AI <span>Platform</span></div>
+  </div>
+  <button class="topbar-hamburger">☰</button>
+  <div class="topbar-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search for assets, work orders, tickets…" id="global-search">
+  </div>
+  <div class="topbar-right">
+    <button class="topbar-icon-btn">🔔</button>
+    <button class="topbar-icon-btn">❓</button>
+    <button class="topbar-icon-btn" style="font-size:11px;gap:4px;width:auto;padding:0 10px;color:#e2e8f0;">
+      🏢 Head Office
+    </button>
+  </div>
+</header>
+
+<!-- ── App Shell ────────────────────────────────────────────── -->
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <button class="nav-item" data-page="Overview"><span class="nav-icon">🏠</span>Overview</button>
+      <button class="nav-item" data-page="Dashboard"><span class="nav-icon">📊</span>Dashboard</button>
+      <button class="nav-item" data-page="AI Agents"><span class="nav-icon">🤖</span>AI Agents</button>
+      <button class="nav-item active" data-page="Modules"><span class="nav-icon">🧩</span>Modules</button>
+      <div class="sidebar-divider"></div>
+      <button class="nav-item" data-page="Work Orders"><span class="nav-icon">🔩</span>Work Orders<span class="nav-badge">8</span></button>
+      <button class="nav-item" data-page="Assets"><span class="nav-icon">🏗️</span>Assets</button>
+      <button class="nav-item" data-page="Monitoring"><span class="nav-icon">📡</span>Monitoring</button>
+      <button class="nav-item" data-page="Analytics"><span class="nav-icon">📈</span>Analytics</button>
+      <button class="nav-item" data-page="Reports"><span class="nav-icon">📋</span>Reports</button>
+      <div class="sidebar-divider"></div>
+      <button class="nav-item" data-page="Alerts"><span class="nav-icon">🔔</span>Alerts<span class="nav-badge">12</span></button>
+      <button class="nav-item" data-page="Schedules"><span class="nav-icon">📅</span>Schedules</button>
+      <button class="nav-item" data-page="Integrations"><span class="nav-icon">🔗</span>Integrations</button>
+      <button class="nav-item" data-page="Settings"><span class="nav-icon">⚙️</span>Settings</button>
+    </nav>
+
+    <div class="ai-assistant-box">
+      <div class="ai-assistant-header">
+        <div class="ai-assistant-icon">✨</div>
+        <div class="ai-assistant-title">AI Assistant <span>Online</span></div>
+      </div>
+      <div class="ai-assistant-desc">Ask anything about your facility operations…</div>
+      <button class="ai-ask-btn">Ask AI →</button>
+    </div>
+
+    <div style="position:relative;">
+      <div class="user-dropdown" id="user-dropdown">
+        <div style="padding:10px 16px 6px;border-bottom:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:12px;font-weight:600;color:#e2e8f0;" id="dropdown-email">—</div>
+        </div>
+        <button class="dropdown-item">👤 My Profile</button>
+        <button class="dropdown-item">⚙️ Settings</button>
+        <div style="height:1px;background:rgba(255,255,255,0.06);margin:4px 0;"></div>
+        <button class="dropdown-item danger" onclick="window.facilityOpsLogout()">🚪 Sign Out</button>
+      </div>
+      <div class="sidebar-profile" id="sidebar-profile">
+        <div class="profile-avatar" id="profile-avatar">VM</div>
+        <div class="profile-info">
+          <div class="profile-name" id="profile-name">Loading…</div>
+          <div class="profile-role" id="profile-role">Facility Manager</div>
+        </div>
+        <button class="logout-btn" onclick="window.facilityOpsLogout()">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="content-inner">
+
+      <!-- Page Header -->
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">AI Agent Modules</h1>
+          <p class="page-subtitle">Autonomous AI agents working together to optimize your facility operations.</p>
+        </div>
+        <button class="add-module-btn">＋ Add New Module</button>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon-wrap blue">👥</div>
+          <div class="stat-body">
+            <div class="stat-value blue">4</div>
+            <div class="stat-label">Active Modules<br>running smoothly</div>
+            <div class="stat-badge">✓ All Operational</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap green">📈</div>
+          <div class="stat-body">
+            <div class="stat-value green">12.4%</div>
+            <div class="stat-label">Avg. Efficiency Gain<br>this month</div>
+            <div class="stat-badge">↑ +2.1% vs last</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap yellow">⚡</div>
+          <div class="stat-body">
+            <div class="stat-value yellow">18.7%</div>
+            <div class="stat-label">Energy Savings<br>this month</div>
+            <div class="stat-badge">↑ +3.4% vs last</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap purple">💰</div>
+          <div class="stat-body">
+            <div class="stat-value purple">₹2.45L</div>
+            <div class="stat-label">Cost Savings<br>this month</div>
+            <div class="stat-badge">↑ Best this quarter</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Row -->
+      <div class="filter-row">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All Modules</button>
+          <button class="filter-tab" data-filter="operations">Operations</button>
+          <button class="filter-tab" data-filter="maintenance">Maintenance</button>
+          <button class="filter-tab" data-filter="sustainability">Sustainability</button>
+          <button class="filter-tab" data-filter="security">Security</button>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" title="Grid view">⊞</button>
+          <button class="view-btn" title="List view">☰</button>
+        </div>
+      </div>
+
+      <!-- Agent Cards (rendered by JS) -->
+      <div class="agent-list" id="agent-list"></div>
+
+      <!-- Together Section -->
+      <div class="together-section">
+        <div class="together-title">🤝 AI Agents Working Together</div>
+        <div class="together-desc">Our agents collaborate autonomously to deliver smarter, safer and more efficient facilities.</div>
+        <button class="together-btn">View Orchestration Flow →</button>
+        <div class="together-agents" id="together-agents"></div>
+      </div>
+
+    </div>
+  </main>
+
+</div><!-- /app-shell -->
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
