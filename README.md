@@ -162,7 +162,7 @@ The following features are planned for future development:
 
 The application starts with a clean and professional login interface that provides secure access to the FacilityOps dashboard.
 
-![Login Page](output/GetStartedPage.png)
+![Login Page](outputs/GetStartedPage.png)
 
 ---
 
@@ -170,7 +170,7 @@ The application starts with a clean and professional login interface that provid
 
 The dashboard provides a centralized overview of facility operations through AI-powered modules, performance metrics, interactive charts, and operational insights.
 
-![Dashboard](output/Dashboard.png)
+![Dashboard](outputs/Dashboard.png)
 
 ---
 
@@ -178,7 +178,7 @@ The dashboard provides a centralized overview of facility operations through AI-
 
 Each AI module provides a detailed analytics panel containing key performance indicators, interactive visualizations, operational metrics, and recent activity logs.
 
-![AI Agent Details](output/ViewDetails.png)
+![AI Agent Details](outputs/ViewDetails.png)
 
 ---
 
